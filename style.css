@@ -1,0 +1,612 @@
+#opening-screen {
+    /* Starting screen: Fixed and covers the entire viewport, positioned above all elements. 
+    When the opacity is set to 0 in JS, the transition effect fades out for 1 second. */
+    position: fixed;
+    inset: 0;
+    /* the top, right, bottom, left all 0 to fills the screen */
+    background: #030101;
+    z-index: 9999;
+    /* above all other content */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    transition: opacity 1s ease;
+}
+
+#opening-inner {
+    /* Text starts at opacity 0 and fades in via the animation; the 0.4s delay
+   makes it appear just after the background. */
+    max-width: 720px;
+    text-align: center;
+    opacity: 0;
+    animation: openingFadeIn 1.2s ease 0.4s forwards;
+    /*  stay at the final state after the animation not snap back */
+}
+
+@keyframes openingFadeIn {
+
+    /* Fade in: from opacity 0 to 1 */
+    to {
+        opacity: 1;
+    }
+}
+
+#opening-question {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    color: #f5f0eb;
+    line-height: 1.75;
+    font-weight: 400;
+    margin-bottom: 56px;
+}
+
+#opening-question em {
+    color: #b34040;
+    font-style: italic;
+}
+
+#opening-timer {
+    /* Outer track of the countdown bar it have a line to hidden clips the fill bar inside it. */
+    width: 160px;
+    height: 1px;
+    background: #b3404033;
+    margin: 0 auto 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* The fill bar: its width animates from 0% to 100% over 3s, visually this is
+   the autoskip countdown progress bar. */
+#opening-timer-bar {
+    height: 100%;
+    width: 0%;
+    background: #b34040;
+    animation: timerFill 3s linear 1.2s forwards;
+}
+
+@keyframes timerFill {
+    to {
+        width: 100%;
+        /* fill the width = bar reaches the end */
+    }
+}
+
+#opening-skip {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    color: #b34040;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    user-select: none;
+}
+
+#opening-skip:hover {
+    color: #b34040;
+}
+
+.head {
+    padding: 64px 0 60px;
+    background: #1a1a1a;
+    border-bottom: 0.5px solid #0f0404;
+    font-family: Georgia, serif;
+}
+
+body {
+    margin: 0;
+}
+
+.head-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.head-tag {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: #b34040;
+    display: block;
+    margin-bottom: 32px;
+}
+
+.head-question {
+    font-size: 2.6rem;
+    font-weight: normal;
+    color: #ffffff;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: 900px;
+    margin-bottom: 32px;
+}
+
+.head-question em {
+    font-style: normal;
+    color: #b34040;
+}
+
+.head-rule {
+    width: 40px;
+    height: 2px;
+    background: #b34040;
+    margin-bottom: 28px;
+}
+
+.head-sub {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #eae9e9;
+    max-width: 900px;
+    margin-bottom: 48px;
+}
+
+.head-hl {
+    color: #f5f0eb;
+    font-weight: bold;
+    border-bottom: 1.5px solid #b34040;
+    padding-bottom: 1px;
+}
+
+.head-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.head-stat-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+}
+
+.head-stat {
+    /* The three stats sit side by side; the left border acts as the divider between them. */
+    padding: 0 28px;
+    border-left: 1px solid #ffffff;
+}
+
+.head-stat:first-child {
+    /* Remove the line on the first one or there will  be an extra line on the far left */
+    padding-left: 0;
+    border-left: none;
+}
+
+.head-stat-num {
+    font-size: 1.6rem;
+    font-weight: normal;
+    color: #b34040;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.head-stat-label {
+    font-size: 11px;
+    color: #ffffff;
+    line-height: 1.5;
+}
+
+.byline {
+    color: #c9898e;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    margin: 0;
+}
+
+.eyebrow {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #b34040;
+    display: block;
+    margin-bottom: 20px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+}
+
+.intro-section {
+    max-width: 1060px;
+    margin: 64px auto 0 auto;
+    padding: 0 40px 64px;
+    border-bottom: 0.5px solid #e8e0d8;
+}
+
+.intro-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #000000;
+    margin: 0 0 4px 0;
+    line-height: 1.3;
+}
+
+.intro-body {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #000000;
+    max-width: 860px;
+    margin: 40px auto 0 auto;
+}
+
+.quote {
+    background: #f9f3f0;
+    border-left: 2.5px solid #b34040;
+    padding: 24px 28px;
+    margin: 40px auto 0 auto;
+    max-width: 860px;
+}
+
+.quote p {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: #6e0f0f;
+    margin: 0 0 10px 0;
+    line-height: 1.7;
+    font-family: 'Playfair Display', serif;
+}
+
+.quote cite {
+    font-size: 0.9rem;
+    color: #b34040;
+    font-style: normal;
+    font-family: 'Raleway', sans-serif;
+}
+
+.chart-section {
+    max-width: 1060px;
+    margin: 80px auto;
+    padding: 0 40px;
+}
+
+.chart-heading {
+    margin: 0 0 8px 0;
+}
+
+.chart-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2c2c2c;
+    margin: 0 0 4px 0;
+    line-height: 1.3;
+}
+
+.chart-label {
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #888888;
+    margin: 0;
+    font-weight: normal;
+}
+
+.chart-container {
+    width: 100%;
+    height: 500px;
+}
+
+.chart-reference {
+    margin: 6px 0 0 0;
+    font-size: 0.7rem;
+    color: #bbbbbb;
+    line-height: 1.55;
+}
+
+.chart-reference a {
+    color: #bbbbbb;
+    text-decoration: underline;
+}
+
+.chart-reference a:hover {
+    color: #b34040;
+}
+
+.chart-summary {
+    border-left: 4px solid #b34040;
+    padding: 28px 36px;
+    margin: 48px auto;
+    max-width: 860px;
+    background: #faf9f7;
+}
+
+.chart-summary p {
+    font-size: 1.5rem;
+    color: #000000;
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+}
+
+.slider-wrapper {
+    width: 100%;
+    padding: 14px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.slider-label {
+    font-size: 12px;
+    color: #888888;
+}
+
+.year-slider {
+    width: 100%;
+    accent-color: #b34040;
+    cursor: pointer;
+}
+
+.slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #aaaaaa;
+}
+
+.slider-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2px;
+}
+
+#play-btn {
+    background: #b34040;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+#play-btn:hover {
+    background: #8c2e2e;
+}
+
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 0 0;
+}
+
+.country-search {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: #2c2c2c;
+    border: 1px solid #d4c9c9;
+    border-radius: 4px;
+    padding: 6px 12px;
+    width: 200px;
+    background: #faf9f7;
+    outline: none;
+}
+
+.country-search:focus {
+    border-color: #b34040;
+}
+
+.search-btn {
+    background: #b34040;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background: #8c2e2e;
+}
+
+.clear-btn {
+    background: none;
+    color: #aaaaaa;
+    border: 1px solid #d4c9c9;
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.clear-btn:hover {
+    color: #b34040;
+    border-color: #b34040;
+}
+
+.chart-body-wrap {
+    max-width: 860px;
+    margin: 40px auto 0 auto;
+}
+
+.chart-body {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #000000;
+    margin: 0 0 16px 0;
+}
+
+.chart-body:last-child {
+    margin-bottom: 0;
+}
+
+.highlight {
+    background-color: #f5dede;
+    color: #6e0f0f;
+    padding: 0 3px;
+    border-radius: 2px;
+}
+
+.conclusion-section {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 72px 40px 64px;
+    border-top: 0.5px solid #e8e0d8;
+}
+
+.conclusion-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #1a0505;
+    line-height: 1.25;
+    margin: 0 0 48px 0;
+    max-width: 780px;
+}
+
+.conclusion-body-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.conclusion-body {
+    font-size: 1.2rem;
+    line-height: 1.85;
+    color: #000;
+    margin-bottom: 28px;
+}
+
+.conclusion-body:last-child {
+    margin-bottom: 0;
+}
+
+.conclusion-question {
+    color: #555;
+    font-style: italic;
+}
+
+.cta-section {
+    background: #f9f3f0;
+}
+
+.cta-outer {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 64px 40px 90px;
+    border-top: 0.5px solid #ddd0c8;
+}
+
+.cta-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #b34040;
+    display: block;
+    margin-bottom: 20px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+}
+
+.cta-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #1a0505;
+    line-height: 1.25;
+    margin: 0;
+    max-width: 680px;
+}
+
+.cta-title em {
+    font-style: normal;
+    color: #b34040;
+}
+
+.cta-rule {
+    width: 36px;
+    height: 1.5px;
+    background: #b34040;
+    margin: 24px 0 36px;
+}
+
+.cta-body-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.cta-body {
+    font-size: 1.2rem;
+    line-height: 1.85;
+    color: #2a1010;
+    margin-bottom: 24px;
+}
+
+.cta-body:last-child {
+    margin-bottom: 0;
+}
+
+.cta-body strong {
+    font-weight: bold;
+    color: #1a0505;
+}
+
+.cta-links {
+    margin: 32px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cta-link-row {
+    /* each link leaves 16px on the left to make room for the arrow below. */
+    font-size: 1rem;
+    color: #555;
+    padding-left: 16px;
+    position: relative;
+    /* lets the ::before position absolutely to the start of the line */
+}
+
+.cta-link-row::before {
+    /* use a ::before pseudo-element to auto-add a red arrow at the start of each
+   row, so the arrow doesn't have to be typed into the heml */
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #b34040;
+}
+
+.cta-link-row a {
+    /* underline is light red by default, sitting 3px below the text; the
+   transition makes it change colour smoothly on hover */
+    color: #b34040;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: #e8c0c0;
+    transition: text-decoration-color 0.2s;
+}
+
+.cta-link-row a:hover {
+    /* On hover the underline turns deep red. */
+    text-decoration-color: #b34040;
+}
+
+.cta-final {
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.85;
+    color: #3d1010;
+    border-left: 2.5px solid #b34040;
+    padding-left: 24px;
+    margin-top: 36px;
+    max-width: 800px;
+}
+
+.cta-footer {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: #000000;
+    padding: 32px 0 48px;
+    border-top: 0.5px solid #ddd0c8;
+    margin-top: 48px;
+}

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Born into Risk</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Raleway:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-3.4.0.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+
+
+<body>
+
+    <!-- OPENING QUESTION SCREEN -->
+    <div id="opening-screen">
+        <div id="opening-inner">
+            <p id="opening-question">
+                When the maternal mortality rate in some countries<br>
+                is dozens of times higher than in others,<br>
+                <em>is this a medical issue — OR AN INEQUALITY ISSUE?</em>
+            </p>
+            <div id="opening-timer">
+                <div id="opening-timer-bar"></div>
+            </div>
+            <p id="opening-skip" onclick="skipOpening()">skip ↓</p>
+        </div>
+    </div>
+
+    <div class="head">
+        <div class="head-inner">
+            <span class="head-tag">GLOBAL HEALTH · INEQUALITY · MATERNAL MORTALITY</span>
+            <h1 class="head-question">
+                <em>Where you are born</em><br>should <em>NOT</em> determine <br>whether you survive giving birth.
+            </h1>
+
+
+            <div class="head-rule"></div>
+
+
+            <p class="byline">By Ada Wang · University of Sydney · 20/05/2026</p>
+
+
+            <br>
+            <p class="head-sub">
+                The safety of pregnancy is not determined by a woman's health, or the choices she makes. <br>
+                It is determined by where she was born — <span class="head-hl">a factor she never chose and cannot
+                    change. </span>
+            </p>
+
+
+            <p class="head-sub">
+
+
+            </p>
+            <div class="head-bottom">
+                <div class="head-stat-row">
+                    <div class="head-stat">
+                        <div class="head-stat-num">500×</div>
+                        <div class="head-stat-label">Gap between the highest- and<br>lowest-risk countries (2023)</div>
+                    </div>
+                    <div class="head-stat">
+                        <div class="head-stat-num">287,000</div>
+                        <div class="head-stat-label">Maternal deaths<br>per year globally</div>
+                    </div>
+                    <div class="head-stat">
+                        <div class="head-stat-num">94%</div>
+                        <div class="head-stat-label">Occur in low and<br>middle-income countries</div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    </div>
+    <!-- Intro -->
+    <section class="intro-section">
+        <span class="eyebrow">Introduction</span>
+
+
+        <h2 class="intro-title">The Inequality in Childbirth</h2>
+        <p class="intro-body">
+            Childbirth is universal, but the safety surrounding it remains profoundly unequal. The gap between survival
+            and death is shaped not by chance, but by systems, borders, and the conditions of childbirth.
+        </p>
+        <p class="intro-body">
+            For centuries, maternal death has been perceived as an unfortunate but unavoidable part of life, which is a
+            private grief carried quietly within families and communities. In fact, it is neither natural nor
+            inevitable. It is a reflection of <span class="highlight">inequality</span>.<br>
+        </p>
+        <p class="intro-body">
+            Women die not because medical solutions don't exist, but because those solutions never reach them.
+        </p>
+        <blockquote class="quote">
+            <p>"No woman should have to give her life to give life."</p>
+            <cite>— Dr. Tedros Adhanom Ghebreyesus, WHO Director-General</cite>
+        </blockquote>
+    </section>
+
+
+    <!-- Chart 1 -->
+    <section class="chart-section">
+        <div class="chart-heading">
+            <span class="eyebrow">Chart</span>
+
+
+            <h2 class="chart-title">The Geography of Survival</h2>
+            <p class="chart-label">Chart 1: World Maternal Mortality Rate Distribution, - deaths per 100,000
+                live births, 1985-2023 </p>
+        </div>
+
+
+        <div id="choropleth" class="chart-container"></div>
+
+
+        <div class="chart-reference">
+            <strong>Data Source: </strong>
+            World Bank — <a href="https://data.worldbank.org/indicator/SH.STA.MMRT" target="_blank">Maternal mortality
+                ratio (modeled estimate, per 100,000 live births)</a>, 1985–2023.
+        </div>
+
+
+        <br>
+
+
+        <div class="search-wrapper">
+            <input id="search-map-1" type="text" placeholder="Search a country..." class="country-search" />
+            <button id="search-btn-1" class="search-btn">Search</button>
+            <button id="clear-btn-1" class="clear-btn">Clear</button>
+        </div>
+
+
+        <div class="slider-wrapper">
+
+
+            <div class="slider-controls">
+                <button id="play-btn">▶</button>
+                <span class="slider-label">Year: <span id="year-label">2023</span></span>
+            </div>
+            <input id="year-slider" type="range" min="0" max="38" step="1" value="38" class="year-slider" />
+            <div class="slider-ticks">
+                <span>1985</span><span>1990</span><span>1995</span><span>2000</span>
+                <span>2005</span><span>2010</span><span>2015</span><span>2020</span><span>2023</span>
+            </div>
+        </div>
+
+
+        <div class="chart-body-wrap">
+
+
+            <p class="chart-body">
+                The world has made undeniable progress, but not everyone has shared equally in its benefits. In the past
+                thirty years, Sub-Saharan Africa and South Asia have remained the regions most heavily affected by
+                maternal mortality, while much of Europe, North America, and Oceania consistently experience some of the
+                lowest rates. Some countries have reduced maternal mortality by more than <span
+                    class="highlight">80%</span> since 1985, proving that
+                change is possible.
+            </p>
+
+            <p class="chart-body">
+                But, in 2023, the global gap remains striking; Nigeria recorded 993 maternal deaths per 100,000 live
+                births, compared with just 2 in Australia. A woman’s risk of dying in childbirth was nearly <span
+                    class="highlight">500</span> times higher simply because she was born in a different part of the
+                world. The map does more than display data—it exposes one of the most profound inequalities of our time.
+            </p>
+
+            <p class="chart-body">
+                The colour of the map has faded in some places. But for millions of women, it has not faded nearly
+                enough.
+            </p>
+
+        </div>
+
+        <div class="chart-summary">
+            <p>
+                Behind every dark patch on this map is a missing piece. What is it that mothers in these regions are not
+                given?
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Chart 2 -->
+    <section class="chart-section">
+        <div class="chart-heading">
+            <h2 class="chart-title">The Care That Should Be There</h2>
+            <p class="chart-label">Chart 2: Scatter Plot — MMR vs. Skilled Staff in Childbirth (2021)</p>
+        </div>
+
+
+        <div id="scatter-skilled" class="chart-container"></div>
+
+
+        <div class="chart-reference">
+            <strong>Data Source: </strong>
+            World Bank — <a href="https://data.worldbank.org/indicator/SH.STA.MMRT" target="_blank">Maternal mortality
+                ratio</a> &amp; <a href="https://data.worldbank.org/indicator/SH.STA.BRTC.ZS" target="_blank">Births
+                attended by skilled health staff (% of total)</a>&amp; UNICFE — <a
+                href="https://data.unicef.org/topic/maternal-health/delivery-care/" target="_blank">Delivery care</a>,
+            2021.
+        </div>
+        <br>
+        <div class="search-wrapper">
+            <input id="search-map-2" type="text" placeholder="Search a country..." class="country-search" />
+            <button id="search-btn-2" class="search-btn">Search</button>
+            <button id="clear-btn-2" class="clear-btn">Clear</button>
+        </div>
+        <div class="chart-body-wrap">
+            <p class="chart-body">
+                Countries with near-100% skilled birth attendance consistently achieve MMR below 80. Nigeria — with
+                just<span class="highlight">43.3%</span>
+                skilled attendance — records an MMR of <span class="highlight">1,046 per 100,000</span>. A trained
+                midwife can recognise
+                haemorrhage, eclampsia, and obstructed labour before they become fatal. Without that presence, the same
+                complications become silent tragedies.
+            </p>
+
+            <p class="chart-body">
+                The difference between life and death often lies not in advanced technology, but
+                in something far more basic — the presence of qualified personnel in an emergency.
+            </p>
+        </div>
+
+        <div class="chart-summary">
+            <p>
+                But care begins with a choice to seek it. What equips a woman to make that choice before it is too late?
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Chart 3 -->
+    <section class="chart-section">
+        <div class="chart-heading">
+            <h2 class="chart-title">Education, Power, and Opportunity</h2>
+            <p class="chart-label">Chart 3: Scatter Plot — Female Literacy Rate and Maternal Mortality Rate (2021) </p>
+        </div>
+
+
+        <div id="scatter-literacy" class="chart-container"></div>
+
+
+        <div class="chart-reference">
+            <strong>Data Source: </strong>
+            World Bank — <a href="https://data.worldbank.org/indicator/SH.STA.MMRT" target="_blank">Maternal mortality
+                ratio</a> &amp; <a href="https://genderdata.worldbank.org/en/indicator/se-adt" target="_blank">Literacy
+                rate, adult female (% of females ages 15+)</a>, 2021.
+        </div>
+        <br>
+        <div class="search-wrapper">
+            <input id="search-map-3" type="text" placeholder="Search a country..." class="country-search" />
+            <button id="search-btn-3" class="search-btn">Search</button>
+            <button id="clear-btn-3" class="clear-btn">Clear</button>
+        </div>
+        <div class="chart-body-wrap">
+            <p class="chart-body">
+                Where female literacy falls below <span class="highlight">50%</span>, MMR clusters heavily above 300.
+                Where literacy exceeds <span class="highlight">90%</span>, most nations sit near zero. A woman who can
+                read can
+                recognise warning signs, navigate health systems, and advocate for herself.
+            </p>
+            <p class="chart-body">
+                These are correlations, not single causes: literacy travels alongside income, healthcare access, and a
+                nation's investment in women — each reinforcing the others. Literacy is not just schooling, it is
+                survival.
+            </p>
+        </div>
+        <div class="chart-summary">
+            <p>
+                None of this should decide who survives. But for millions of women, all of it still does.
+        </div>
+    </section>
+
+
+    <!-- CONCLUSION -->
+    <section class="conclusion-section">
+        <span class="eyebrow">Conclusion</span>
+        <h2 class="conclusion-title">Same biological principles, drastically different outcomes.</h2>
+        <div class="conclusion-body-wrap">
+            <p class="conclusion-body conclusion-question">
+                So we return to our initial question: if pregnancy isn't a disease, why do thousands of women die from
+                it?
+            </p>
+            <p class="conclusion-body">
+                Not because solutions are out of reach — but because the training, education, and political will to
+                apply them have never been distributed equally. The gap between a Swedish woman and a Sierra Leonean
+                woman giving birth is not a gap of nature. It is the <span class="highlight">accumulated result</span>
+                of decades of unequal investment and the persistent failure to place women's survival at the centre of
+                global health priorities.
+            </p>
+
+            <p class="conclusion-body">
+                A woman should not need luck to survive giving birth. But for too many, luck is still all she has.
+                That can change.
+            </p>
+        </div>
+        <blockquote class="quote">
+            <p>"Injustice anywhere is a threat to justice everywhere."</p>
+            <cite>— Martin Luther King Jr.</cite>
+        </blockquote>
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <div class="cta-section">
+        <div class="cta-outer">
+            <span class="cta-label">Call to Action</span>
+            <h2 class="cta-title">The data has shown you where the problem is.<br><em>The next step is yours.</em></h2>
+            <div class="cta-rule"></div>
+            <div class="cta-body-wrap">
+                <p class="cta-body">
+                    The healthy beginnings, hopeful futures, and maternal health programmes led by the World Health
+                    Organization are working to close this gap — they are preventable when healthcare, education, and
+                    support are made accessible to all women.
+                </p>
+                <p class="cta-body">
+                    The survival of a pregnancy should not depend on where she is born. Reducing maternal mortality is
+                    not only a medical responsibility but a collective global obligation.
+                </p>
+                <div class="cta-links">
+                    <div class="cta-link-row"><a href="https://www.paho.org/en/campaigns/world-health-day-2025"
+                            target="_blank">WHO Healthy Beginnings, Hopeful Futures</a></div>
+                    <div class="cta-link-row"><a href="https://www.who.int/health-topics/maternal-health#tab=tab_1"
+                            target="_blank">WHO Maternal Health Programme</a></div>
+                </div>
+                <p class="cta-final">
+                    "The distance between medical possibility and actual access is the distance between life and loss.
+                    Closing it is not a question of capability. It is a question of will."
+                </p>
+            </div>
+        </div>
+    </div>
+    <p class="cta-footer">ADA WANG · JWAN6814 · UNIVERSITY OF SYDNEY · 2026</p>
+    <script src="script.js"></script>
+</body>
+
+
+</html>
